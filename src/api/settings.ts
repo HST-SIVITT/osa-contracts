@@ -31,6 +31,8 @@ export const SettingGroup = {
    * ซึ่งฟอร์มกลางของหมวดอื่นเรนเดอร์ไม่ได้ · แม่แบบเดียวกับ `VIDEOCON`)
    */
   ORDER_CODE: 'order-code',
+  /** การแสดงผลของ CMS: สีพื้นหลัง topbar / sidebar / เนื้อหา (OSA-9.13) · มีหน้าของตัวเอง (`settings/cms-theme`) */
+  CMS_THEME: 'cms-theme',
 } as const;
 export type SettingGroup = (typeof SettingGroup)[keyof typeof SettingGroup];
 
@@ -90,7 +92,7 @@ export const SettingKey = {
   GENERAL_API_BASE_URL: 'general.apiBaseUrl',
   /** base URL ของหน้าห้องประชุม; ว่าง = ใช้ origin จาก LIFF_BASE_URL (`REQ-SET-027`) */
   CONSULT_BASE_URL: 'consult.baseUrl',
-  /** path template ของลิงก์ห้องประชุม ฝั่งแพทย์ผู้ให้บริการ — REQ-SET-027 */
+  /** path template ของลิงก์ห้องประชุม ฝั่งแพทย์ผู้รับการปรึกษา — REQ-SET-027 */
   CONSULT_PROVIDER_PATH_TEMPLATE: 'consult.providerPathTemplate',
   /** path template ของลิงก์ห้องประชุม ฝั่งแพทย์ที่ปรึกษา — REQ-SET-027 */
   CONSULT_CONSULTANT_PATH_TEMPLATE: 'consult.consultantPathTemplate',
@@ -135,6 +137,10 @@ export const SettingKey = {
   ORDER_CODE_SITE_CODE: 'orderCode.siteCode',
   /** `CR-035` · `REQ-SET-038` — pattern ของรหัสใบงาน · ว่าง = `ORDER_CODE_PATTERN_DEFAULT` */
   ORDER_CODE_PATTERN: 'orderCode.pattern',
+  /** สีพื้นหลังของ CMS 3 ส่วน — ค่าเริ่มต้นที่ `CMS_THEME_DEFAULTS` (OSA-9.13) */
+  CMS_THEME_TOPBAR_BG: 'cmsTheme.topbarBg',
+  CMS_THEME_SIDEBAR_BG: 'cmsTheme.sidebarBg',
+  CMS_THEME_CONTENT_BG: 'cmsTheme.contentBg',
   MAIL_HOST: 'mail.host',
   MAIL_PORT: 'mail.port',
   MAIL_SECURE: 'mail.secure',

@@ -117,7 +117,7 @@ export function videoconBrandingImagePath(slot: VideoconBrandingSlot): string {
  * `technician` = moderator ของ Jitsi (คุม lobby / ปิดห้อง / เตะ-ปิดไมค์คนอื่นได้)
  */
 export const TeleUserType = {
-  /** แพทย์ผู้ให้บริการ (อยู่กับคนไข้ที่โรงพยาบาล) */
+  /** แพทย์ผู้รับการปรึกษา (อยู่กับคนไข้ที่โรงพยาบาล) */
   PROVIDER: 'provider',
   /** แพทย์ที่ปรึกษา (ผู้เชี่ยวชาญ) */
   CONSULTANT: 'consultant',

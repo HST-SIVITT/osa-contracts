@@ -86,7 +86,7 @@ export type TeleLinkMode = (typeof TeleLinkMode)[keyof typeof TeleLinkMode];
 
 /** แพทย์สองฝ่ายในใบงาน — ใช้กับการส่งนัดหมาย/ลิงก์ห้องประชุม (REQ-ORD-040) */
 export const OrderDoctorRole = {
-  /** แพทย์ผู้ให้บริการ (แพทย์เจ้าของไข้ อยู่กับคนไข้) */
+  /** แพทย์ผู้รับการปรึกษา (แพทย์เจ้าของไข้ อยู่กับคนไข้) */
   PROVIDER: 'PROVIDER',
   /** แพทย์ที่ปรึกษา (ผู้เชี่ยวชาญ) */
   CONSULTANT: 'CONSULTANT',

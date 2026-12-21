@@ -1,6 +1,7 @@
 import type { LiffPage, LineChannel } from '../enums/line';
 import type { LineLinkStatus, OwnerType } from '../enums/profile';
 import type { OrderDoctorRole, OrderStatus } from '../enums/order';
+import type { HospitalRef } from './hospitals';
 
 /** ตัวตนจาก LINE ID token หลัง server verify กับ LINE แล้วเท่านั้น (REQ-SEC-030) */
 export interface VerifiedLineIdentity {
@@ -69,9 +70,13 @@ export interface LiffDoctorAppointmentView {
   status: OrderStatus;
   role: OrderDoctorRole;
   teleAppointmentAt: string | null;
-  patientName: string;
+  /** `null` = ยังไม่ระบุคนไข้ */
+  patientName: string | null;
+  /** โรงพยาบาลของคนไข้ */
   hospitalName: string | null;
   counterpartName: string | null;
+  /** โรงพยาบาลที่แพทย์อีกฝั่งสังกัด (OSA-9.7) */
+  counterpartHospitals: string[];
   teleUrl: string | null;
 }
 
@@ -82,4 +87,41 @@ export interface LiffDoctorProfileView {
   pictureUrl: string | null;
   upcoming: LiffDoctorAppointmentView[];
   recent: LiffDoctorAppointmentView[];
+}
+
+/** นัดหมายทั้งเดือนของแพทย์ (มุมมองปฏิทิน) — `GET /liff/:channel/appointments?month=` (OSA-9.7) */
+export interface LiffDoctorMonthView {
+  /** `YYYY-MM` ตามเวลาไทย */
+  month: string;
+  items: LiffDoctorAppointmentView[];
+}
+
+export interface LiffDoctorStatsView {
+  /** นัดวันนี้ (ไม่รวมที่ยกเลิก) */
+  today: number;
+  /** นัดที่ยังไม่ถึงเวลา */
+  upcoming: number;
+  completed: number;
+  /** งานทั้งหมดที่ไม่ถูกยกเลิก แยกตามบทบาท */
+  asProvider: number;
+  asConsultant: number;
+}
+
+/** หน้า LIFF "โปรไฟล์ของฉัน" — `GET /liff/:channel/profile` (OSA-9.5) */
+export interface LiffDoctorSelfView {
+  id: string;
+  fullName: string;
+  staffCode: string | null;
+  isProvider: boolean;
+  isConsultant: boolean;
+  hospitals: HospitalRef[];
+  phone: string | null;
+  email: string | null;
+  /** ชื่อ/รูปจากบัญชี LINE ที่เชื่อมอยู่ */
+  displayName: string | null;
+  pictureUrl: string | null;
+  linkedAt: string | null;
+  stats: LiffDoctorStatsView;
+  /** นัดถัดไป — `null` = ไม่มีนัดที่กำลังจะถึง */
+  next: LiffDoctorAppointmentView | null;
 }

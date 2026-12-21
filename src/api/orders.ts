@@ -78,7 +78,13 @@ export interface OrderTeleLinkPair {
 }
 
 export interface OrderView extends OrderListItemView {
+  /**
+   * ลิงก์ภายนอกของฝั่งแพทย์ผู้รับการปรึกษา
+   * @deprecated คงไว้ให้ของเดิม — ใช้ `externalTeleUrls` (แยกสองฝั่ง) แทน
+   */
   externalTeleUrl: string | null;
+  /** ลิงก์ภายนอกของแต่ละฝั่ง — ตั้งแยกกันได้ · โหมด AUTO = `null` ทั้งคู่ (OSA-9.11) */
+  externalTeleUrls: OrderTeleLinkPair;
   /**
    * ลิงก์เข้าห้องของแต่ละฝั่ง (ลิงก์สั้น `/r/{token}` หรือ URL ภายนอก)
    * @deprecated คงไว้ให้ของเดิม — ใช้ `teleShareLinks` + `teleTargetLinks` แทน
@@ -119,14 +125,32 @@ export interface OrderInput {
   teleAppointmentAt: string;
   timeMode: AppointmentTimeMode;
   teleLinkMode: TeleLinkMode;
+  /** ลิงก์ภายนอกเดียวใช้ทั้งสองฝั่ง (รูปแบบเดิม) — ถูกใช้กับฝั่งที่ไม่ได้ส่งช่องแยกมา */
   externalTeleUrl?: string | null;
+  /** ลิงก์ภายนอกของแพทย์ผู้รับการปรึกษา (OSA-9.11) */
+  externalProviderTeleUrl?: string | null;
+  /** ลิงก์ภายนอกของแพทย์ที่ปรึกษา (OSA-9.11) */
+  externalConsultantTeleUrl?: string | null;
   note?: string | null;
   /** เฉพาะตอนสร้าง — ค่าเริ่มต้น APPOINTED */
   status?: OrderStatus;
 }
 
 /** เปลี่ยน "ลิงก์จริง" อย่างเดียวจากหน้า view (`PATCH /orders/:id`) — ลิงก์แชร์เดิมใช้ต่อได้ */
-export type OrderTeleLinkInput = Pick<OrderInput, 'teleLinkMode' | 'externalTeleUrl'>;
+export type OrderTeleLinkInput = Pick<
+  OrderInput,
+  'teleLinkMode' | 'externalTeleUrl' | 'externalProviderTeleUrl' | 'externalConsultantTeleUrl'
+>;
+
+/**
+ * ผลของ `POST /orders/:id/tele-links/refresh` (OSA-9.12) — สร้างลิงก์จริงใหม่ตาม
+ * ตั้งค่า → URL link consult ล่าสุด · ลิงก์แชร์ไม่เปลี่ยน
+ */
+export interface OrderTeleLinkRefreshResult {
+  /** `false` = ลิงก์จริงตรงกับการตั้งค่าล่าสุดอยู่แล้ว */
+  changed: boolean;
+  teleTargetLinks: OrderTeleLinkPair;
+}
 
 export interface OrderStatusInput {
   status: OrderStatus;

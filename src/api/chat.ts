@@ -8,6 +8,7 @@ import {
 } from '../enums/chat';
 import type { LineChannel } from '../enums/line';
 import type { LineLinkStatus, OwnerType } from '../enums/profile';
+import type { HospitalRef } from './hospitals';
 
 /** รายการคู่สนทนาที่ CMS เห็น — ข้อมูลตัวตนมาจาก LINE account เท่านั้น (`REQ-CHT-001`) */
 export interface ChatThreadListItemView {
@@ -240,7 +241,12 @@ export interface ChatLineLinkCandidateView {
   nameEn: string;
   /** Patient = HN, Rider/Technician = staff code; ไม่มีค่าให้เป็น null */
   referenceCode: string | null;
-  phone: string;
+  phone: string | null;
+  /** ประเภทงานของแพทย์ (OSA-9.4) — มีได้ทั้งสองอย่าง */
+  isProvider: boolean;
+  isConsultant: boolean;
+  /** โรงพยาบาลที่สังกัด เรียงตามชื่อ */
+  hospitals: HospitalRef[];
 }
 
 export interface ChatLineConnectCardResult {

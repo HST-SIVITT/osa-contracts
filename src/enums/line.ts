@@ -22,7 +22,7 @@ export const MessageTemplateKey = {
   DOCTOR_LINK_SUCCEEDED: 'doctor.linkSucceeded',
   /** การ์ด "เชื่อมต่อบัญชี" ที่แอดมินส่งจากหน้าแชท/หน้าแพทย์ */
   CHAT_LINE_CONNECT_DOCTOR: 'chat.lineConnect.doctor',
-  /** การ์ดนัดหมาย Tele ของแพทย์ผู้ให้บริการ — REQ-ORD-040 */
+  /** การ์ดนัดหมาย Tele ของแพทย์ผู้รับการปรึกษา — REQ-ORD-040 */
   APPOINTMENT_TELE_PROVIDER: 'appointment.tele.provider',
   /** การ์ดนัดหมาย Tele ของแพทย์ที่ปรึกษา — REQ-ORD-040 */
   APPOINTMENT_TELE_CONSULTANT: 'appointment.tele.consultant',
@@ -63,12 +63,14 @@ export const LIFF_URL_PREFIX = 'https://liff.line.me/';
 export const LiffPage = {
   /** นัดหมาย Tele ของฉัน (ปุ่มบน rich menu) */
   APPOINTMENTS: 'appointments',
+  /** โปรไฟล์ของฉัน (ปุ่มบน rich menu) — OSA-9.5 */
+  PROFILE: 'profile',
   /** หน้าเชื่อมต่อบัญชี (เปิดจาก QR/ลิงก์ที่แอดมินออกให้) */
   LINK: 'link',
 } as const;
 export type LiffPage = (typeof LiffPage)[keyof typeof LiffPage];
 
-export const LIFF_PAGES = [LiffPage.APPOINTMENTS, LiffPage.LINK] as const;
+export const LIFF_PAGES = [LiffPage.APPOINTMENTS, LiffPage.PROFILE, LiffPage.LINK] as const;
 
 /** หน้า LIFF ที่แต่ละ channel มีจริง — ด่านความปลอดภัยของการ verify ID token */
 export const LINE_CHANNEL_LIFF_PAGES: Readonly<Record<LineChannel, readonly LiffPage[]>> = {
@@ -77,7 +79,7 @@ export const LINE_CHANNEL_LIFF_PAGES: Readonly<Record<LineChannel, readonly Liff
 
 /** ปุ่มของ rich menu เรียงตามลำดับ (แสดงลิงก์ให้ copy ในหน้าตั้งค่า) */
 export const LINE_CHANNEL_RICH_MENU: Readonly<Record<LineChannel, readonly LiffPage[]>> = {
-  [LineChannel.DOCTOR]: [LiffPage.APPOINTMENTS],
+  [LineChannel.DOCTOR]: [LiffPage.APPOINTMENTS, LiffPage.PROFILE],
 };
 
 export function liffUrl(liffId: string | null | undefined): string | null {

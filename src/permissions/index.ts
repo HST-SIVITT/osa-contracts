@@ -5,6 +5,8 @@
  */
 export const PermissionSubject = {
   DASHBOARD: 'dashboard',
+  /** แชต LINE — ลำดับที่ 2 ต่อจาก Dashboard ทั้งใน sidebar และตารางสิทธิ์ (OSA-9.1) */
+  CHAT: 'chat',
   /** จัดการงาน (ใบงาน Tele Consult) — FT-09 */
   ORDERS: 'orders',
   /** คนไข้ — FT-06 */
@@ -13,7 +15,6 @@ export const PermissionSubject = {
   DOCTORS: 'doctors',
   /** โรงพยาบาล/ศูนย์บริการ — FT-08 */
   HOSPITALS: 'hospitals',
-  CHAT: 'chat',
   SYSTEM_USERS: 'system_users',
   USER_GROUPS: 'user_groups',
   AUDIT_LOGS: 'audit_logs',

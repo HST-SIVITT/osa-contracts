@@ -21,6 +21,7 @@ export * from './api/time-slots';
 export * from './api/order-code';
 export * from './api/base-path';
 export * from './ui/status-colors';
+export * from './ui/cms-theme';
 export * from './api/hospitals';
 export * from './api/doctors';
 export * from './api/patients';

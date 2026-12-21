@@ -15,14 +15,23 @@ export interface DoctorListItemView {
   consultantFee: number | null;
   maxTelePerDay: number | null;
   maxReadingPerDay: number | null;
-  phone: string;
+  /** ไม่บังคับ — `null` = ยังไม่ระบุ (OSA-9.2) */
+  phone: string | null;
   lineId: string | null;
   email: string | null;
   lineLinkStatus: LineLinkStatus;
   accountStatus: AccountStatus;
   hospitals: HospitalRef[];
+  /** โปรไฟล์ LINE ที่เชื่อมอยู่ (รูป + ชื่อที่แสดง) — `null` = ยังไม่เชื่อมต่อ (OSA-9.8) */
+  lineProfile: DoctorLineBriefView | null;
   createdAt: string;
   updatedAt: string;
+}
+
+/** โปรไฟล์ LINE แบบย่อสำหรับหน้ารายการ — ไม่มี `lineUserId` */
+export interface DoctorLineBriefView {
+  displayName: string | null;
+  pictureUrl: string | null;
 }
 
 export interface DoctorLineProfileView {
@@ -60,7 +69,7 @@ export interface DoctorOptionView {
   id: string;
   fullName: string;
   staffCode: string | null;
-  phone: string;
+  phone: string | null;
   isProvider: boolean;
   isConsultant: boolean;
   lineLinkStatus: LineLinkStatus;
@@ -82,7 +91,8 @@ export interface DoctorInput {
   consultantFee?: number | null;
   maxTelePerDay?: number | null;
   maxReadingPerDay?: number | null;
-  phone: string;
+  /** ไม่บังคับ (OSA-9.2) */
+  phone?: string | null;
   lineId?: string | null;
   email?: string | null;
 }
